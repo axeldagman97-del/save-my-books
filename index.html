@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><MINI-LIBRARY></MINI-LIBRARY></title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>SAVE MY BOOKS</h1>
+      <p id="welcome-message"></p>
+    </header>
+
+    <main class="layout">
+      <!-- Böcker: lägg till, sök och lista i samma kort -->
+      <section class="card card-books">
+        <h2>ADD BOOKS</h2>
+
+        <form id="book-form" class="row">
+          <input type="text" id="title" placeholder="Title..." />
+          <input type="text" id="author" placeholder="Author..." />
+          <button type="submit">ADD TO LIBRARY</button>
+        </form>
+        <p id="form-message"></p>
+
+        <input type="text" id="search" placeholder="Search book..." />
+
+        <h2>BOOKS</h2>
+        <ul id="book-list" class="list"></ul>
+        <p id="empty-message">No books added...</p>
+      </section>
+
+      <!-- Lyckonummer -->
+      <section class="card card-lucky">
+        <h2>LUCKY NUMBER</h2>
+        <button id="klick-knapp">GENERATE</button>
+        <h3 id="resultat">Number of clicks: 0</h3>
+        <h3 id="rekord">"Highest Number: 0"</h3>
+      </section>
+
+      <!-- Användare från API -->
+      <section class="card card-users" id="api-section">
+        <h2>USUAl SUSPECTS</h2>
+        <div class="row">
+          <button id="apiBtn">GET SUSPECTS</button>
+          <button id="removeUserList">REMOVE LIST</button>
+        </div>
+        <ul id="user-list" class="list"></ul>
+      </section>
+
+      <!-- Lappar: formulär + anslagstavla i full bredd -->
+      <section class="card card-notes">
+        <h2>NOTES TO SELF</h2>
+        <form id="post-form" class="row">
+          <textarea id="body" placeholder="Write a note..." required></textarea>
+          <button type="submit">SEND NOTE</button>
+        </form>
+        <div id="notes-board"></div>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

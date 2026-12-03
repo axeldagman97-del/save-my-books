@@ -1,0 +1,368 @@
+/* Pixel-typsnitt från Google Fonts (måste ligga först i filen) */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* Färgpalett 
+*/
+
+:root {
+  --midnight: #191970; /* bakgrund */
+  --midnight-dark: #10104a; /* inputfält, strax mörkare än bakgrunden */
+  --board: #24247a; /* anslagstavla, strax ljusare än bakgrunden */
+  --shadow: #06062b; /* skuggor */
+
+  --pastel-pink: #ffb6d9; /* rubriker + inskriven text + knappar */
+  --pink-light: #ffd1e6; /* LJUSARE knapp vid hover */
+  --pink-soft: rgba(255, 182, 217, 0.4); /* kanter */
+
+  --text: #ece8ff; /* brödtext, svagt lavendelvit */
+
+  --terminal-bg: #0b0b26; /* lappar: nästan svart marinblå */
+  --terminal-text: #7df9c7; /* lappar: mintgrön terminaltext */
+
+  --accent: #ffd166; /* gul accentfärg */
+}
+
+* {
+  box-sizing: border-box; /* padding räknas in i bredden */
+}
+
+body {
+  margin: 0;
+  background-color: var(--midnight);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+/* Layout  */
+
+.site-header {
+  text-align: center;
+  padding: 32px 16px 8px;
+}
+
+.site-header h1 {
+  margin: 0;
+}
+
+/* Rutnät: böcker till vänster, två mindre kort till höger, lappar i full bredd */
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.card-books {
+  grid-row: span 2; /* sträcker sig bredvid båda korten till höger */
+}
+
+.card-notes {
+  grid-column: 1 / -1; /* full bredd */
+}
+
+/* Mobil/smal skärm: allt i en kolumn */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .card-books {
+    grid-row: auto;
+  }
+}
+
+/* ===== Kort ===== */
+
+.card {
+  background-color: var(--midnight-dark);
+  border: 2px solid var(--pink-soft);
+  box-shadow: 6px 6px 0 var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* jämnt avstånd mellan allt i kortet */
+}
+
+.card h2 {
+  margin: 0;
+}
+
+.card h2:not(:first-child) {
+  margin-top: 12px; /* lite luft före rubrik nr 2 i samma kort */
+}
+
+.card h3,
+.card p {
+  margin: 0;
+}
+
+/* Fält och knappar på samma rad */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.row input,
+.row textarea {
+  flex: 1;
+  min-width: 140px;
+}
+
+.row button {
+  margin: 0;
+}
+
+#search {
+  width: 100%;
+}
+
+#post-form textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+#form-message:empty,
+#welcome-message:empty {
+  display: none; /* ta inte plats när de är tomma */
+}
+
+#welcome-message {
+  margin: 12px 0 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--terminal-text);
+}
+
+#empty-message {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+/* Listor */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px dashed var(--pink-soft);
+}
+
+.list li:last-child {
+  border-bottom: none;
+}
+
+.delete-btn {
+  font-size: 12px;
+  padding: 4px 8px;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+#resultat,
+#rekord {
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  font-weight: normal;
+}
+
+#rekord {
+  color: var(--accent);
+  text-shadow: 0 0 6px rgba(255, 209, 102, 0.5); /* svagt gult sken */
+}
+
+/* Retro pixel-rubriker */
+
+h1,
+h2 {
+  color: var(--pastel-pink);
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  /* Hårda skuggor utan blur */
+  text-shadow:
+    3px 3px 0 var(--shadow),
+    6px 6px 0 rgba(6, 6, 43, 0.4);
+  -webkit-font-smoothing: none; /* skarpa pixlar (Safari/Chrome på Mac) */
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+/* ===== Inputfält ===== */
+
+input,
+textarea {
+  background-color: var(--midnight-dark);
+  color: var(--pastel-pink); /* texten man skriver */
+  caret-color: var(--pastel-pink); /* markören */
+  border: 2px solid var(--pink-soft);
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 182, 217, 0.5); /* svagare rosa för placeholder */
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--pastel-pink);
+}
+
+/* ===== Knappar ===== */
+
+button {
+  background-color: var(--pastel-pink);
+  color: var(--midnight-dark); /* mörk text på rosa = bra kontrast */
+  border: none;
+  padding: 6px 12px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 4px 2px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--shadow);
+  transition:
+    transform 0.05s,
+    box-shadow 0.05s,
+    background-color 0.1s;
+}
+
+/* Lite större skugga när man hovrar = knappen "lyfter" */
+button:hover {
+  background-color: var(--pink-light);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+/* Medan man håller ner musknappen: flytta knappen dit skuggan var */
+button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+/* ===== Anslagstavla ===== */
+
+#notes-board {
+  position: relative; /* lapparna placeras relativt tavlan */
+  min-height: 450px;
+  background-color: var(--board);
+  /* Svagt rosa pixelrutnät */
+  background-image:
+    linear-gradient(rgba(255, 182, 217, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 182, 217, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 2px solid var(--pink-soft);
+  box-shadow: 6px 6px 0 var(--shadow);
+  overflow: hidden;
+}
+
+/* ===== Terminallapp ===== */
+
+.note {
+  position: absolute; /* gör att vi kan flytta den med left/top */
+  width: 220px;
+  padding: 26px 12px 12px;
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 20px;
+  color: var(--terminal-text);
+  background-color: var(--terminal-bg);
+  border: 2px solid var(--terminal-text);
+  box-shadow: 4px 4px 0 var(--shadow);
+  /* Svagt sken runt texten, som en gammal skärm */
+  text-shadow: 0 0 4px rgba(125, 249, 199, 0.6);
+
+  transform: none !important; /* raka lappar (JS sätter annars en lutning) */
+  cursor: grab;
+  user-select: none; /* markera inte text när man drar */
+  touch-action: none; /* låt drag fungera på mobil/touch */
+  transition: box-shadow 0.15s;
+}
+
+/* "Titelrad" överst i terminalfönstret */
+.note::before {
+  content: 'note.txt';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 2px 8px;
+  font-size: 16px;
+  color: var(--terminal-bg);
+  background-color: var(--terminal-text);
+  text-shadow: none;
+}
+
+.note.dragging {
+  cursor: grabbing;
+  transform: scale(1.03) !important;
+  box-shadow: 8px 8px 0 var(--shadow);
+}
+
+.note p {
+  margin: 0;
+  line-height: 1.2;
+  white-space: pre-wrap; /* behåll radbrytningar från textarea */
+  word-wrap: break-word;
+}
+
+/* Prompt före texten */
+.note p::before {
+  content: '> ';
+}
+
+/* Blinkande markör efter texten */
+.note p::after {
+  content: '█';
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.note-delete {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1; /* ovanför titelraden */
+  margin: 0;
+  padding: 0 6px;
+  font-size: 14px;
+  line-height: 20px;
+  background: transparent;
+  color: var(--terminal-bg);
+  border-radius: 0;
+  box-shadow: none; /* ingen knappskugga på ✕ */
+  transform: none;
+}
+
+.note-delete:hover,
+.note-delete:active {
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  box-shadow: none;
+  transform: none;
+}
